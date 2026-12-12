@@ -447,6 +447,7 @@
 }
 
 .home-community {
+  overflow-x: clip;
   background: var(--ivory);
 }
 
