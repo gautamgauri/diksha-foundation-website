@@ -477,7 +477,10 @@
 
 .home-community img {
   width: 100%;
+  height: auto;
   min-height: 520px;
+  aspect-ratio: 4 / 3;
+  background: var(--ivory);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
   object-fit: cover;
