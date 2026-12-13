@@ -409,3 +409,6 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
 .portrait .rows p{max-width:none}
 /* qr: the UPI code for donors in India, at a fixed size so that it stays sharp */
 .qr{width:240px;height:240px;image-rendering:pixelated}
+
+/* Copy proposals, 13 December 2026: a paragraph that follows a row list */
+.text .body .rows + .after-rows{margin-top:1.4em}
