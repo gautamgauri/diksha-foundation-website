@@ -227,6 +227,7 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
 .rows dd a{font-family:var(--display);font-weight:700}
 .split > aside .strong,.strong.figure{font-size:clamp(1.8rem,3.2vw,2.9rem);line-height:1.08}
 .split > aside p{max-width:30ch}
+.nw{white-space:nowrap}
 .portrait.low{align-items:end}
 .portrait.low .words{align-self:start}
 .label.big{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3.2vw,2.9rem);line-height:1.04;letter-spacing:-.015em}
@@ -239,6 +240,7 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
   .facts .rows{grid-template-columns:1fr}
   .facts .rows > *{grid-template-columns:1fr;gap:2px}
   .text.figures .body,.text.figures .head{grid-column:1;grid-row:auto}
+  .split > figure.tall img{aspect-ratio:3/4}
   .strip,.strip-2{grid-template-columns:1fr 1fr}
   .strip figure:first-child{grid-column:1/-1}
   .strip img{height:auto;aspect-ratio:4/3}
