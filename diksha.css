@@ -390,3 +390,5 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
 /* rows inside a portrait panel keep the panel's reading width */
 .portrait .rows{margin:1.4rem 0;max-width:46rem}
 .portrait .rows p{max-width:none}
+/* qr: the UPI code for donors in India, at a fixed size so that it stays sharp */
+.qr{width:240px;height:240px;image-rendering:pixelated}
