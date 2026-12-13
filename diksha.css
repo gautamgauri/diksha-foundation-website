@@ -366,3 +366,11 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
   .rows.people .tile{font-size:1.7rem}
   .rows.people dd{padding-left:80px}
 }
+/* whole: a photo band that shows a small photograph uncropped. The children's
+   painted banner is 960px wide, so on a wide screen it keeps the seven columns
+   of the split above it and the mist column runs on beside it. */
+.photo-band.whole{display:grid;grid-template-columns:7fr 5fr;background:var(--mist)}
+.photo-band.whole img{height:auto;aspect-ratio:4/3}
+@media (max-width:900px){
+  .photo-band.whole{grid-template-columns:1fr}
+}
