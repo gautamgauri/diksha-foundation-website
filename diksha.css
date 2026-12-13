@@ -387,3 +387,6 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
 .text.partners{padding-top:var(--gap)}
 .logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(30px,3vw,40px) clamp(28px,4vw,56px)}
 .logos img{opacity:.82}
+/* rows inside a portrait panel keep the panel's reading width */
+.portrait .rows{margin:1.4rem 0;max-width:46rem}
+.portrait .rows p{max-width:none}
