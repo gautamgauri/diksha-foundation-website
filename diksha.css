@@ -374,3 +374,9 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
 @media (max-width:900px){
   .photo-band.whole{grid-template-columns:1fr}
 }
+/* grow: a wall whose colour blocks hold a paragraph and a link, so a row may
+   grow past the fixed height when the words need it */
+.wall.grow{grid-auto-rows:minmax(clamp(260px,24vw,340px),auto)}
+.wall.grow .say p{max-width:50ch}
+.wall.grow .say .actions{margin-top:.8rem}
+.wall.grow .say .note{margin-top:.6rem;font-size:.92rem}
