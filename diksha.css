@@ -442,21 +442,15 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
 .country .btn:hover{background:var(--ink);color:var(--coral)}
 .country .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #from-india,#from-outside-india{scroll-margin-top:16px}
-/* shirorekha: the bar that joins Devanagari letters, as in the logo. It sits
-   over every h2, a short bar with a small drop at its right end, like the top
-   of प. It is brown on paper and mist, ink on coral and coral on the dark
-   blocks. Not on h3. */
-:root{--shiro:var(--earth);--shiro-w:4px}
-.on-paper,.on-mist{--shiro:var(--earth)}
-.on-coral{--shiro:var(--ink)}
-.on-slate,.on-ink{--shiro:var(--coral)}
-.on-teal{--shiro:var(--paper)}
-h2::before,.site-footer::before{content:"";display:block;height:12px;
+/* shirorekha: the bar that joins Devanagari letters, as in the logo. One long
+   bar across the top of the footer, with a small drop at its right end, like
+   the top of प. The owner took it off the headings on 14 December 2026. */
+.site-footer{--shiro:var(--coral)}
+.site-footer::before{content:"";display:block;height:12px;
   background:linear-gradient(var(--shiro),var(--shiro)) 0 0/100% var(--shiro-w) no-repeat,
              linear-gradient(var(--shiro),var(--shiro)) 100% 0/var(--shiro-w) 100% no-repeat}
-h2::before{width:52px;margin-bottom:clamp(14px,1.6vw,20px)}
 /* footer: one long bar across the top, the columns hang from it */
 .site-footer::before{grid-column:1/-1;width:100%;--shiro-w:3px;margin-bottom:4px}
 @media (forced-colors:active){
-  h2::before,.site-footer::before{background:none;border-top:var(--shiro-w) solid CanvasText;height:0}
+  .site-footer::before{background:none;border-top:var(--shiro-w) solid CanvasText;height:0}
 }
