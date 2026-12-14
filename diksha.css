@@ -418,10 +418,10 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
    hero: on the home page the photograph and the first split share one screen.
    The photograph takes what the words leave, so the h1, its lede and the first
    link sit above the fold at 1366 x 768 and on a 390px phone. Nothing covers
-   the photograph. The header is about 72px tall at every width. */
-.hero{display:grid;grid-template-rows:minmax(150px,1fr) auto;height:calc(100vh - 72px);height:calc(100svh - 72px);max-height:1080px}
-.hero .photo-band{min-height:0}
-.hero .photo-band img{height:100%;object-position:50% 64%}
+   the photograph. The header is 73px tall at every width, kept in --head-h. */
+.hero{--head-h:73px;display:grid;grid-template-rows:minmax(150px,1fr) auto;min-height:calc(100vh - var(--head-h));min-height:calc(100svh - var(--head-h))}
+.hero .photo-band{position:relative;min-height:150px}
+.hero .photo-band img{position:absolute;inset:0;height:100%;object-position:50% 58%}
 .hero .split > *{padding-top:clamp(24px,3.6vw,52px);padding-bottom:clamp(24px,3.6vw,52px)}
 .hero .split .label{margin-bottom:.5rem}
 .hero h1{font-size:clamp(2.6rem,5.6vw,5.4rem)}
@@ -430,13 +430,15 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
 @media (max-width:900px){
   .hero .split .lede{font-size:1.05rem;line-height:1.45}
 }
-@media (max-width:760px){
-  .hero .photo-band img{height:100%}
+/* short screens: a smaller photo floor so the words come up sooner */
+@media (max-height:700px){
+  .hero{grid-template-rows:minmax(110px,1fr) auto}
+  .hero .photo-band{min-height:110px}
 }
 /* country: the two doors at the top of the Donate page. Same shape as .btn,
    coral with ink words, never paper on coral. */
-.country{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px;margin-top:1.6rem;max-width:none !important}
-.country .btn{background:var(--coral);color:var(--ink);display:flex;align-items:center;min-height:64px;padding:16px 20px 14px;font-size:1.15rem;line-height:1.15}
+.country{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px;margin-top:1.6rem;max-width:none !important}
+.country .btn{background:var(--coral);color:var(--ink);display:flex;align-items:center;min-height:64px;padding:14px 18px 12px;border:2px solid transparent;font-size:1.15rem;line-height:1.15}
 .country .btn:hover{background:var(--ink);color:var(--coral)}
 .country .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #from-india,#from-outside-india{scroll-margin-top:16px}
