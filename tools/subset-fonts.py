@@ -54,7 +54,7 @@ def devanagari_words():
 
 
 def instance(path, limits):
-    font = TTFont(path)
+    font = TTFont(path, recalcTimestamp=False)
     if "fvar" in font:
         font = instancer.instantiateVariableFont(font, limits)
     buf = io.BytesIO()
@@ -64,7 +64,7 @@ def instance(path, limits):
 
 
 def cut(data, unicodes, glyphs=()):
-    font = TTFont(io.BytesIO(data))
+    font = TTFont(io.BytesIO(data), recalcTimestamp=False)
     opts = subset.Options()
     opts.flavor = "woff2"
     opts.layout_features = ["*"]
@@ -90,6 +90,19 @@ def shaped_glyphs(data, words):
         buf = hb.Buffer()
         buf.add_str(w)
         buf.guess_segment_properties()
+        # Keep every glyph the shaper passes through, not only the last ones.
+        # A conjunct such as ग्द is built in steps (Ga, then the half form,
+        # then the ligature), and each step needs its glyph in the font.
+        state = {"gsub": False}
+
+        def trace(message, buf=buf, state=state):
+            if "table GSUB" in message or "table GPOS" in message:
+                state["gsub"] = True
+            if state["gsub"]:
+                names.update(order[g.codepoint] for g in buf.glyph_infos)
+            return True
+
+        buf.set_message_func(trace)
         hb.shape(font, buf, {})
         names.update(order[g.codepoint] for g in buf.glyph_infos)
     return names
