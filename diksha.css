@@ -445,11 +445,7 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
 /* shirorekha: the bar that joins Devanagari letters, as in the logo. One long
    bar across the top of the footer, with a small drop at its right end, like
    the top of प. The owner took it off the headings on 14 December 2026. */
-:root{--shiro:var(--earth);--shiro-w:4px}
-.on-paper,.on-mist{--shiro:var(--earth)}
-.on-coral{--shiro:var(--ink)}
-.on-slate,.on-ink{--shiro:var(--coral)}
-.on-teal{--shiro:var(--paper)}
+.site-footer{--shiro:var(--coral)}
 .site-footer::before{content:"";display:block;height:12px;
   background:linear-gradient(var(--shiro),var(--shiro)) 0 0/100% var(--shiro-w) no-repeat,
              linear-gradient(var(--shiro),var(--shiro)) 100% 0/var(--shiro-w) 100% no-repeat}
