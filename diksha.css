@@ -574,7 +574,7 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 
 /* Made at Diksha landing */
 .mad-head{padding:clamp(32px,6vw,88px) 0 clamp(28px,4vw,56px)}
-.mad-head .row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px var(--gutter);align-items:end}
+.mad-head .row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px var(--gutter);align-items:start}
 .mad-head h1{font-size:clamp(3rem,9vw,7.6rem);line-height:.95}
 .mad-head .actions{margin-top:1.2rem}
 @media (max-width:760px){.mad-head .row{grid-template-columns:1fr}}
@@ -592,8 +592,8 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 .feature.dark a:focus-visible{outline-color:var(--paper)}
 @media (max-width:820px){
   .feature{grid-template-columns:1fr;min-height:0}
-  .feature .pic{order:-1;min-height:0;aspect-ratio:4/5}
-  .feature .pic img{position:static}
+  .feature .pic{order:-1;min-height:0;aspect-ratio:4/5;max-height:70svh}
+  .feature .pic img{position:static;height:100%}
 }
 .filters{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;margin:1.4rem 0 1rem}
 .filters[hidden]{display:none}
@@ -601,7 +601,7 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 .filters legend{float:left;font-family:var(--display);font-weight:700;margin-right:.5rem}
 .flt{font:inherit;font-size:1rem;font-weight:500;min-height:44px;min-width:44px;background:var(--paper);border:2px solid var(--ink);color:var(--ink);padding:.3rem .8rem;cursor:pointer}
 .flt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.flt:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.flt:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .arch{list-style:none;margin:0;padding:0;border-top:var(--rule) solid var(--ink)}
 .arch li{border-bottom:1px solid var(--hair)}
 .arch .row{display:grid;grid-template-columns:64px 7.5rem minmax(0,1fr) 12rem 8rem;gap:1rem;align-items:center;padding:.55rem 0;min-height:60px;text-decoration:none;color:inherit}
@@ -635,8 +635,8 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 .p-hero.dark a:focus-visible{outline-color:var(--paper)}
 @media (max-width:820px){
   .p-hero{grid-template-columns:1fr;min-height:0}
-  .p-hero .pic{order:-1;min-height:0;aspect-ratio:var(--par,4/5)}
-  .p-hero .pic img{position:static}
+  .p-hero .pic{order:-1;min-height:0;aspect-ratio:var(--par,4/5);max-height:56svh;overflow:hidden}
+  .p-hero .pic img{position:static;height:100%}
   .p-hero .words{gap:1.2rem}
 }
 .leaves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
@@ -726,4 +726,15 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 @media (min-width:901px) and (max-width:1100px){
   .site-header .brand span{display:none}
   .site-nav{gap:6px 20px}
+}
+/* targets: links that stand on their own in the new sections are at least
+   44px tall. The padding is taken back by a negative margin, so the layout
+   does not move. */
+.band .actions a:not(.btn),.hero .actions a,.place > a.more,.c-hero .actions a,.crumbs a,.pager a,.mad-head .actions a:not(.btn),.programmes .actions a,.made-head .actions a{display:inline-block;padding:10px 0;margin:-10px 0}
+.c-hero .crumbs a,.p-hero .crumbs a,.mad-head .crumbs a{padding:12px 0;margin:-12px 0}
+/* short screens, such as a phone on its side: smaller titles, so the h1 stays on the first screen */
+@media (max-height:520px) and (min-width:821px){
+  .p-hero h1{font-size:clamp(2.2rem,4.6vw,3.2rem)}
+  .p-hero .words{gap:1rem;padding-top:24px}
+  .c-hero h1,.mad-head h1{font-size:clamp(2.4rem,5vw,3.6rem)}
 }
