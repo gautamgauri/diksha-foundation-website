@@ -80,6 +80,7 @@
 
 <div class="hero">
 <figure class="photo-band">
+  <!-- The 400px and 600px in sizes are smaller than the photo is shown. They keep phones, upright or sideways, to the 1200px copy at most. -->
   <picture>
     <source type="image/webp" srcset="assets/images/matrix-mela-canopy-2025-800.webp 800w, assets/images/matrix-mela-canopy-2025-1200.webp 1200w, assets/images/matrix-mela-canopy-2025-1600.webp 1600w, assets/images/matrix-mela-canopy-2025-2400.webp 2400w" sizes="(max-width:480px) 400px, (max-width:960px) and (max-height:480px) and (min-resolution:2.5dppx) 400px, (max-width:960px) and (max-height:480px) 600px, 100vw">
     <img src="assets/images/matrix-mela-canopy-2025-1600.jpg" srcset="assets/images/matrix-mela-canopy-2025-800.jpg 800w, assets/images/matrix-mela-canopy-2025-1200.jpg 1200w, assets/images/matrix-mela-canopy-2025-1600.jpg 1600w, assets/images/matrix-mela-canopy-2025-2400.jpg 2400w" sizes="(max-width:480px) 400px, (max-width:960px) and (max-height:480px) and (min-resolution:2.5dppx) 400px, (max-width:960px) and (max-height:480px) 600px, 100vw" width="1600" height="1051" fetchpriority="high" alt="Children run their own maths game stalls at the Matrix Mela, under a canopy of pink, blue and yellow cloth, while visitors move from table to table">
@@ -355,7 +356,7 @@
 </section>
 
 </main>
-<script src="assets/js/made.js" defer></script>
+<script src="assets/js/made.js" defer onerror="[].forEach.call(document.querySelectorAll('#shelf noscript'),function(n){n.outerHTML=n.textContent})"></script>
 <footer class="site-footer on-ink">
   <p class="name">Diksha Foundation</p>
   <address>KHEL Patna, Manju Villa, Road No. 4<br>Anand Vihar Colony, Rukanpura<br>Patna, Bihar 800014<br><br>Office at Shanti Sadan, First Floor, <span class="nw">Road No. 6E</span><br>Rajendra Nagar, Patna, Bihar 800016</address>

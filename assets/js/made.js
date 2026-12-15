@@ -48,14 +48,15 @@
         if (!e.some(function (x) { return x.isIntersecting; })) return;
         near.disconnect();
         load();
-      }, { rootMargin: "300px 0px" });
+      // a share of the screen height, so a crawler's very tall screen sets it off too
+      }, { rootMargin: "30% 0px" });
       near.observe(shelf);
-      window.addEventListener("beforeprint", load);
     } else load();
   }
   // once a photo further down has arrived, keep it drawn
   document.addEventListener("load", function (e) {
-    if (e.target.parentNode && e.target.parentNode.className === "late") e.target.parentNode.style.contentVisibility = "visible";
+    var box = e.target.parentElement;
+    if (box && box.classList.contains("late")) box.style.contentVisibility = "visible";
   }, true);
   [].forEach.call(document.querySelectorAll("[data-surprise]"), function (a, i) {
     a.href = url(others[(shelf ? 3 : 0) + i] || others[0]);
