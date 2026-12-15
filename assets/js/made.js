@@ -9,7 +9,7 @@
     ["freedom-tree", "#E9E1CC", "3/4", "freedom-tree-640.webp", 640, 1138, "A paper tree hung with handwritten notes on freedom", "The Freedom Tree", "Children at KHEL Sarairanjan · Samvidhan Mela, March 2025"],
     ["magic-square", "#F1C232", "4/3", "magic-square-640.webp", 640, 444, "A hand-made magic square of nine painted discs on a black sheet", "Magic square", "Children at Diksha · Matrix Mela, December 2025"],
     ["robotic-assistive-hand", "#1E8F57", "4/5", "robotic-hand-640.webp", 640, 751, "An orange robotic arm of servos and wires with a bilingual label", "Robotic assistive hand", "Girls of Empowering Futures · FutureMakers, November 2026"],
-    ["exhibition-poster", "#F4F1E8", "4/3", "exhibition-poster-640.webp", 640, 494, "A hand-lettered poster reading Art and Craft Exhibition Sarairanjan", "Poster for the Art and Craft Exhibition", "From the Sarairanjan exhibition · Art and Craft Mela, May 2025"],
+    ["exhibition-poster", "#F4F1E8", "4/3", "exhibition-poster-640.webp", 640, 494, "A hand-lettered poster reading Art and Craft Exhibition Sarairanjan", "Poster for the Art and Craft Exhibition", "From the Sarairanjan exhibition · Art and Craft Exhibition, May 2025"],
     ["mitti-se", "#C9A578", "4/5", "mitti-se-table-640.webp", 640, 853, "Paper roses, a painted pot, bamboo vases and jute mats on the exhibition table", "The Mitti Se table", "Children at Diksha · Mitti Se, June 2026"],
     ["rang-bharat-ke", "#2B2F2C", "4/3", "annual-day-stage-800.webp", 800, 704, "Children in costume laugh and blow bubbles on a dark stage", "Rang Bharat Ke", "Children at Diksha · Annual day, July 2026"]
   ];

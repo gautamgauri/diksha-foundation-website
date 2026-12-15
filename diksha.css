@@ -282,7 +282,7 @@ figcaption{font-size:.92rem;line-height:1.4;font-weight:500;padding:8px var(--gu
   .page-head figure img{min-height:0}
   .site-header{flex-wrap:wrap}
   .menu{display:block}
-  .small-only{display:inline-block;margin-left:auto;padding:12px 16px 10px}
+  .small-only{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:12px 16px 10px}
   .site-header{gap:8px}
   .menu summary{list-style:none;cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.05rem;padding:12px 18px 10px;background:var(--ink);color:var(--paper)}
   .menu summary::-webkit-details-marker{display:none}
@@ -530,11 +530,12 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 @media (forced-colors:active){.swatch{display:none}}
 
 /* home: the centres and programmes along the Ganga, a sketch, not to scale */
-.route-wrap{overflow-x:auto;margin:clamp(20px,3vw,36px) 0 0}
+.route-wrap{margin:clamp(20px,3vw,36px) 0 0}
 .route{display:block;width:100%;height:auto}
 .route text{font-family:var(--display);font-weight:700}
 .route .prog{fill:#fff;stroke:var(--ink);stroke-width:3}
-@media (max-width:700px){.route{min-width:620px}}
+.route-phone{display:none}
+@media (max-width:900px){.route-wide{display:none}.route-phone{display:block;max-width:440px}}
 .route-note{font-size:.95rem;color:var(--muted);margin:1rem 0 clamp(28px,4vw,48px)}
 .places{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:clamp(18px,3vw,40px);align-items:start}
 .place img{width:100%;aspect-ratio:4/3;object-fit:cover}
