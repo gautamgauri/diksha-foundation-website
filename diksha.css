@@ -782,3 +782,20 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 @media (forced-colors:active){.route a:focus-visible .ring{stroke:Highlight}}
 .timeline.long .when{font-size:1.5rem}
 .prog-hero ~ .band .timeline + .note{margin-top:1.6rem}
+
+/* 20. Approach and Impact (15 December 2026).
+   idea-hero: the centre hero with a sentence for a title, so the type is smaller */
+.idea-hero h1{font-size:clamp(2.3rem,3.7vw,4.4rem)}
+.c-hero.idea-hero .lede{max-width:34ch}
+@media (max-height:520px) and (min-width:821px){.idea-hero h1{font-size:clamp(1.9rem,3.4vw,2.6rem)}}
+/* a second pair of columns under the first */
+.two.after{margin-top:clamp(28px,4vw,56px)}
+.two.after .scoreboard + .rows{margin-top:0}
+/* impact: where the dotted figure started from, and its small label */
+.score .when{font-family:var(--text);font-weight:500;font-size:.98rem;color:#C9CED3}
+.score .from{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1}
+/* impact: three photo stories, taller pictures than the home page doors */
+.stories{margin-top:clamp(28px,4vw,48px)}
+.stories .place img{aspect-ratio:4/5}
+.stories + .actions{margin-top:clamp(20px,3vw,36px)}
+.band .rows + .after-rows{margin-top:1.4em}
