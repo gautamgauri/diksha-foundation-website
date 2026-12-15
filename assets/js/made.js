@@ -1,0 +1,80 @@
+/* Made at Diksha, the small amount of script the section uses.
+   Every page works without it. With it, the home page shows a different
+   three pieces on each visit, "Surprise me" opens a piece at random, and
+   the archive can be filtered by year, place and kind.
+   To add a piece, give it a page under made-at-diksha/ and a line below. */
+(function () {
+  var root = document.currentScript.src.replace(/assets\/js\/made\.js.*$/, "");
+  var pieces = [
+    ["freedom-tree", "#E9E1CC", "3/4", "freedom-tree-640.webp", 640, 1138, "A paper tree hung with handwritten notes on freedom", "The Freedom Tree", "Children at KHEL Sarairanjan · Samvidhan Mela, March 2025"],
+    ["magic-square", "#F1C232", "4/3", "magic-square-640.webp", 640, 444, "A hand-made magic square of nine painted discs on a black sheet", "Magic square", "Children at Diksha · Matrix Mela, December 2025"],
+    ["robotic-assistive-hand", "#1E8F57", "4/5", "robotic-hand-640.webp", 640, 751, "An orange robotic arm of servos and wires with a bilingual label", "Robotic assistive hand", "Girls of Empowering Futures · FutureMakers, November 2026"],
+    ["exhibition-poster", "#F4F1E8", "4/3", "exhibition-poster-640.webp", 640, 494, "A hand-lettered poster reading Art and Craft Exhibition Sarairanjan", "Poster for the Art and Craft Exhibition", "From the Sarairanjan exhibition · Art and Craft Mela, May 2025"],
+    ["mitti-se", "#C9A578", "4/5", "mitti-se-table-640.webp", 640, 853, "Paper roses, a painted pot, bamboo vases and jute mats on the exhibition table", "The Mitti Se table", "Children at Diksha · Mitti Se, June 2026"],
+    ["rang-bharat-ke", "#2B2F2C", "4/3", "annual-day-stage-800.webp", 800, 704, "Children in costume laugh and blow bubbles on a dark stage", "Rang Bharat Ke", "Children at Diksha · Annual day, July 2026"]
+  ];
+  var here = location.pathname.replace(/index\.html$/, "");
+  function url(p) { return root + "made-at-diksha/" + p[0] + "/"; }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+  var others = shuffle(pieces.filter(function (p) {
+    return here.slice(-p[0].length - 2) !== "/" + p[0] + "/";
+  }));
+
+  var shelf = document.getElementById("shelf");
+  if (shelf) {
+    var h = "";
+    others.slice(0, 3).forEach(function (p) {
+      h += '<a class="piece" href="' + url(p) + '" style="--pc:' + p[1] + ";--ar:" + p[2] + '"><figure><div class="frame"><img src="' + root + "assets/images/made/" + p[3] + '" width="' + p[4] + '" height="' + p[5] + '" loading="lazy" alt="' + p[6] + '"></div><figcaption><h3>' + p[7] + '</h3><p class="by">' + p[8] + "</p></figcaption></figure></a>";
+    });
+    shelf.innerHTML = h;
+  }
+  [].forEach.call(document.querySelectorAll("[data-surprise]"), function (a, i) {
+    a.href = url(others[(shelf ? 3 : 0) + i] || others[0]);
+  });
+
+  var form = document.getElementById("filters"), list = document.getElementById("archive-list");
+  if (!form || !list) return;
+  var rows = [].slice.call(list.children), state = { year: "all", place: "all", kind: "all" };
+  var count = document.getElementById("archive-count");
+  function apply() {
+    var n = 0;
+    rows.forEach(function (r) {
+      var ok = ["year", "place", "kind"].every(function (k) {
+        return state[k] === "all" || (" " + r.getAttribute("data-" + k) + " ").indexOf(" " + state[k] + " ") > -1;
+      });
+      r.hidden = !ok;
+      if (ok) n++;
+    });
+    count.textContent = n === 1 ? "1 piece" : n + " pieces";
+  }
+  function press(fs, v) {
+    [].forEach.call(fs.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === v));
+    });
+    state[fs.getAttribute("data-key")] = v;
+    apply();
+  }
+  [].forEach.call(form.querySelectorAll("fieldset"), function (fs) {
+    fs.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (b) press(fs, b.getAttribute("data-v"));
+    });
+  });
+  [].forEach.call(document.querySelectorAll("[data-year]"), function (a) {
+    if (a.tagName !== "A") return;
+    a.addEventListener("click", function () {
+      press(form.querySelector('[data-key="year"]'), a.getAttribute("data-year"));
+    });
+  });
+  form.hidden = false;
+  var want = new URLSearchParams(location.search).get("year");
+  if (want && form.querySelector('[data-key="year"] [data-v="' + want + '"]')) press(form.querySelector('[data-key="year"]'), want);
+  else apply();
+})();
