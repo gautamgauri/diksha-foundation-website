@@ -535,7 +535,7 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 .route text{font-family:var(--display);font-weight:700}
 .route .prog{fill:#fff;stroke:var(--ink);stroke-width:3}
 .route-phone{display:none}
-@media (max-width:700px){.route-wide{display:none}.route-phone{display:block;max-width:440px}}
+@media (max-width:900px){.route-wide{display:none}.route-phone{display:block;max-width:440px}}
 .route-note{font-size:.95rem;color:var(--muted);margin:1rem 0 clamp(28px,4vw,48px)}
 .places{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:clamp(18px,3vw,40px);align-items:start}
 .place img{width:100%;aspect-ratio:4/3;object-fit:cover}
