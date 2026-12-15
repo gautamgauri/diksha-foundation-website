@@ -771,6 +771,67 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 @media (max-width:820px){.c-hero .pic figcaption{position:static}.c-hero .pic{aspect-ratio:auto}.c-hero .pic img{aspect-ratio:16/10;height:auto}}
 @media (max-width:760px){.timeline.four{grid-template-columns:1fr}}
 @media (max-width:560px){.strands-list.four{grid-template-columns:1fr}}
+/* holistic education page (15 December 2026). Every class here is new.
+   .dr is a line drawing: one stroke weight, flat fills from the tokens. The
+   ten square marks sit beside the home page swatches (magic square, pitch
+   lines) as one family. Drawings are decoration except the football diagram,
+   which carries role="img" with a title and a description. Nothing moves. */
+.dr{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dr .c{fill:var(--coral)}
+.dr .e{fill:var(--earth)}
+.dr .s{fill:var(--slate)}
+.dr .w{fill:#fff}
+.dr .i{fill:var(--ink)}
+.dr .n{stroke:none}
+.dr .t{stroke-width:1.5}
+.dr .t2{stroke-width:2}
+.dr .ws{stroke:#fff}
+.dr .d{stroke-dasharray:1 8}
+.dr text{stroke:none;fill:var(--ink);font-family:var(--display);font-weight:600}
+.dr .num,.dr .num5{font-size:16px;font-weight:700;text-anchor:middle;fill:#fff}
+.dr .num5{fill:var(--ink)}
+.dr.mini{stroke-width:2}
+.dr.mini .t{stroke-width:1.5}
+.flow{margin:clamp(32px,5vw,64px) 0 0;border-top:var(--rule) solid var(--ink);padding-top:clamp(18px,2.4vw,28px)}
+.flow svg{display:block;width:100%;height:auto}
+.flow .fk{font-size:17px;font-weight:700}
+.flow .fm{font-size:19px}
+.flow .fn{font-size:17px;font-weight:700;fill:#fff;text-anchor:middle}
+.flow .flow-mid,.flow .flow-phone{display:none}
+.flow .flow-phone{max-width:400px}
+.flow .flow-mid .fk,.flow .flow-mid .fn{font-size:17px}
+.flow .flow-mid .fm{font-size:18px}
+.flow .flow-phone .fk,.flow .flow-phone .fn,.flow .flow-phone .fm{font-size:16px}
+.flow .cap{padding-top:14px}
+@media (max-width:899px){.flow .flow-wide{display:none}.flow .flow-mid{display:block}}
+@media (max-width:559px){.flow .flow-mid{display:none}.flow .flow-phone{display:block}}
+.tens-head,.ten{display:grid;grid-template-columns:clamp(88px,10vw,128px) minmax(0,4fr) minmax(0,6fr);gap:clamp(18px,3vw,44px)}
+.tens-head{margin:clamp(28px,4vw,48px) 0 .5rem;max-width:none !important;font-size:.98rem;font-weight:500;color:var(--muted)}
+.tens-head span:first-child{grid-column:2}
+.tens{list-style:none;margin:0;padding:0;border-top:var(--rule) solid var(--ink)}
+.ten{align-items:start;padding:clamp(26px,3.6vw,48px) 0;border-bottom:1px solid var(--hair);scroll-margin-top:12px}
+.ten .cm{display:block;width:100%;height:auto}
+.ten h3{font-size:clamp(1.5rem,2.5vw,2.2rem)}
+.ten .num{color:var(--earth);margin-right:.2em}
+.ten .gloss{margin:.7rem 0 0;max-width:26em;font-weight:500}
+.ten .at p{max-width:38em}
+@media (max-width:820px){
+  .tens-head{display:none}
+  .tens{margin-top:clamp(28px,4vw,48px)}
+  .ten{grid-template-columns:72px minmax(0,1fr);gap:14px 16px}
+  .ten .at{grid-column:1/-1}
+}
+.learn-ways,.qa{margin:0}
+.learn-ways > div{border-top:1px solid var(--hair);padding:.9rem 0}
+.learn-ways > div:first-child{border-top:2px solid var(--ink)}
+.learn-ways .mini{width:32px;height:32px;flex:none}
+.learn-ways dt{display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.3}
+.learn-ways dd{margin:.2rem 0 0 46px;font-size:1rem}
+.qa > div{border-top:1px solid var(--hair);padding:1rem 0 1.1rem}
+.qa > div:first-child{border-top:2px solid var(--ink)}
+.qa dt{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.25;margin-bottom:.4rem}
+.qa dd{margin:0}
+@media (forced-colors:active){.dr{stroke:CanvasText}}
 /* home Ganga map: the two programmes link to their pages */
 .route{overflow:visible}
 .route a .hit{fill:transparent}
