@@ -2,7 +2,9 @@
    Every page works without it. With it, the home page shows a different
    three pieces on each visit, "Surprise me" opens a piece at random, and
    the archive can be filtered by year, place and kind.
-   To add a piece, give it a page under made-at-diksha/ and a line below. */
+   The home page photos are fetched only when the shelf is close to the screen.
+   To add a piece, give it a page under made-at-diksha/ and a line below. Save
+   its photo at 400px wide as well, with -400 in place of -640 in the name. */
 (function () {
   var root = document.currentScript.src.replace(/assets\/js\/made\.js.*$/, "");
   var pieces = [
@@ -29,11 +31,27 @@
 
   var shelf = document.getElementById("shelf");
   if (shelf) {
-    var h = "";
-    others.slice(0, 3).forEach(function (p) {
-      h += '<a class="piece" href="' + url(p) + '" style="--pc:' + p[1] + ";--ar:" + p[2] + '"><figure><div class="frame"><img src="' + root + "assets/images/made/" + p[3] + '" width="' + p[4] + '" height="' + p[5] + '" loading="lazy" alt="' + p[6] + '"></div><figcaption><h3>' + p[7] + '</h3><p class="by">' + p[8] + "</p></figcaption></figure></a>";
+    var h = "", large = "(max-width:820px) calc(100vw - 52px), 40vw", small = "(max-width:820px) calc(50vw - 43px), 33vw";
+    others.slice(0, 3).forEach(function (p, i) {
+      var img = root + "assets/images/made/" + p[3];
+      h += '<a class="piece" href="' + url(p) + '" style="--pc:' + p[1] + ";--ar:" + p[2] + '"><figure><div class="frame"><span class="late"><img data-srcset="' + img.replace(/-\d+\.webp$/, "-400.webp") + " 400w, " + img + " " + p[4] + 'w" data-src="' + img + '" sizes="' + (i ? small : large) + '" width="' + p[4] + '" height="' + p[5] + '" alt="' + p[6] + '"></span></div><figcaption><h3>' + p[7] + '</h3><p class="by">' + p[8] + "</p></figcaption></figure></a>";
     });
     shelf.innerHTML = h;
+    var load = function () {
+      [].forEach.call(shelf.querySelectorAll("img"), function (m) {
+        m.srcset = m.getAttribute("data-srcset");
+        m.src = m.getAttribute("data-src");
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      var near = new IntersectionObserver(function (e) {
+        if (!e.some(function (x) { return x.isIntersecting; })) return;
+        near.disconnect();
+        load();
+      }, { rootMargin: "300px 0px" });
+      near.observe(shelf);
+      window.addEventListener("beforeprint", load);
+    } else load();
   }
   [].forEach.call(document.querySelectorAll("[data-surprise]"), function (a, i) {
     a.href = url(others[(shelf ? 3 : 0) + i] || others[0]);
