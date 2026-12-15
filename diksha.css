@@ -494,7 +494,7 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 .piece:hover h3{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:4px}
 /* home: .late holds the exact place of a photo further down, so it can be
    fetched as the reader comes near it without anything moving */
-.late{display:block;aspect-ratio:4/3;content-visibility:auto}
+.late{display:block;aspect-ratio:4/3;min-height:0;overflow:hidden;content-visibility:auto}
 .piece .late{aspect-ratio:var(--ar,4/5)}
 .shelf .piece:nth-child(2){margin-top:clamp(30px,6vw,90px)}
 .shelf .piece:nth-child(3){margin-top:clamp(10px,2vw,30px)}
