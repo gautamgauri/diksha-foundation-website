@@ -799,3 +799,11 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 .stories .place img{aspect-ratio:4/5}
 .stories + .actions{margin-top:clamp(20px,3vw,36px)}
 .band .rows + .after-rows{margin-top:1.4em}
+/* large phones and small tablets: the stories stay three across and the photo frame
+   stays beside its words, so that no one picture fills the whole screen */
+@media (min-width:561px) and (max-width:820px){
+  .places.stories{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stories .place h3{font-size:1.2rem}
+  .stories .place p{font-size:1rem}
+  .two.hold{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
