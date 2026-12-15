@@ -714,6 +714,10 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 .timeline .when{display:block;font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;margin:.6rem 0 .3rem}
 .timeline h3{font-size:1.25rem;margin-bottom:.4rem}
 @media (max-width:760px){.timeline{grid-template-columns:1fr}.timeline li{padding-bottom:1.2rem}}
+.two .scoreboard + .rows{margin-top:clamp(20px,3vw,32px)}
+.made-wall{max-width:900px;margin:0 0 clamp(20px,3vw,32px)}
+.made-wall img{width:100%}
+.hours{margin-top:1.4rem}
 .made-here{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(14px,2vw,26px);align-items:start;max-width:900px}
 .made-here .piece:nth-child(2){margin-top:clamp(20px,4vw,60px)}
 @media (max-width:560px){.made-here{grid-template-columns:1fr}.made-here .piece:nth-child(2){margin-top:0}}
