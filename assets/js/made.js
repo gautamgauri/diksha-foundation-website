@@ -53,6 +53,10 @@
       window.addEventListener("beforeprint", load);
     } else load();
   }
+  // once a photo further down has arrived, keep it drawn
+  document.addEventListener("load", function (e) {
+    if (e.target.parentNode && e.target.parentNode.className === "late") e.target.parentNode.style.contentVisibility = "visible";
+  }, true);
   [].forEach.call(document.querySelectorAll("[data-surprise]"), function (a, i) {
     a.href = url(others[(shelf ? 3 : 0) + i] || others[0]);
   });
