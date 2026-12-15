@@ -777,6 +777,8 @@ figcaption.cap,.cap{display:block;padding:8px 0 0;font-size:.92rem;line-height:1
 .route a .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .route a:hover .name{text-decoration-thickness:4px}
 .route a:hover .prog{fill:var(--coral)}
-.route a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.route a:focus-visible{outline:none}
+.route a:focus-visible .ring{stroke:var(--ink);stroke-width:3}
+@media (forced-colors:active){.route a:focus-visible .ring{stroke:Highlight}}
 .timeline.long .when{font-size:1.5rem}
-.timeline + .note{margin-top:1.6rem}
+.prog-hero ~ .band .timeline + .note{margin-top:1.6rem}
